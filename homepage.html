@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Home — Real Homes, Real Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --c-accent:#0F766E;--c-tint:#F0FDFA;--c-ink:#1C1917;--c-slate:#57534E;
+      --c-dust:#78716C;--c-border:#E7E5E4;--c-border-sub:#F5F5F4;
+      --c-surface:#FFFFFF;--c-elevated:#F4F4F1;--c-page:#FAFAF8;
+      --c-tag-bg:#CCFBF1;--c-tag-text:#0F766E;
+      --font-display:'Fraunces',Georgia,serif;--font-ui:'Nunito',sans-serif;--font-mono:'JetBrains Mono',monospace;
+      --fs-h1:clamp(2rem,4vw,3rem);--fs-h2:clamp(1.625rem,3vw,2rem);--fs-h3:1.75rem;--fs-h4:1.375rem;
+      --fs-h5:1.25rem;--fs-h6:.875rem;--fs-body:1rem;--fs-body-lg:1.125rem;--fs-body-sm:.875rem;
+      --fs-caption:.8125rem;--fs-data-lg:clamp(2rem,4vw,2.75rem);--fs-data-sm:1rem;
+      --sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.25rem;--sp-6:1.5rem;--sp-7:2rem;--sp-8:2.5rem;--sp-10:3.5rem;
+      --r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;
+      --sh-2:0 4px 12px rgba(28,25,23,.08);--sh-3:0 8px 24px rgba(28,25,23,.12);
+      --lh-tight:1.25;--lh-snug:1.35;--lh-relaxed:1.6;--lh-loose:1.7;--lh-data:1.1;
+      --ease:cubic-bezier(.4,0,.2,1);--max-w:1280px;--nav-h:56px;
+    }
+    @media(min-width:769px){:root{--nav-h:108px}}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-ui);font-size:var(--fs-body);color:var(--c-ink);background:var(--c-page);line-height:var(--lh-relaxed);-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    ul{list-style:none}
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 var(--sp-4)}
+    @media(min-width:769px){.container{padding:0 var(--sp-5)}}
+    h1,h2,.section-title{font-family:var(--font-display);font-weight:600;line-height:var(--lh-tight)}
+    .tag,.cat-tag{display:inline-block;width:fit-content;font-family:var(--font-ui);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c-tag-bg);color:var(--c-tag-text);padding:3px 8px;border-radius:var(--r-sm);margin-bottom:var(--sp-2)}
+    .tag--overlay{background:rgba(255,255,255,.9);color:var(--c-accent)}
+    /* NAV */
+    .site-nav{position:sticky;top:0;z-index:100;background:var(--c-surface);border-bottom:1px solid var(--c-border)}
+    .nav-top{display:none;background:var(--c-elevated);height:44px;align-items:center}
+    @media(min-width:769px){.nav-top{display:flex}}
+    .nav-top .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .nav-logo{font-family:var(--font-display);font-size:1.375rem;font-weight:600;color:var(--c-ink)}
+    .nav-logo span{color:var(--c-accent)}
+    .nav-util{display:flex;align-items:center;gap:var(--sp-5);font-size:var(--fs-body-sm);color:var(--c-slate)}
+    .nav-util a{display:flex;align-items:center;gap:6px;transition:color .2s}
+    .nav-util a:hover{color:var(--c-accent)}
+    .nav-util svg{width:18px;height:18px}
+    .nav-main{height:56px;display:flex;align-items:center}
+    @media(min-width:769px){.nav-main{height:64px}}
+    .nav-main .container{display:flex;align-items:center;justify-content:space-between;width:100%;gap:var(--sp-4)}
+    .nav-mobile-logo{font-family:var(--font-display);font-size:1.25rem;font-weight:600}
+    @media(min-width:769px){.nav-mobile-logo{display:none}}
+    .nav-hamburger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--c-ink)}
+    @media(min-width:769px){.nav-hamburger{display:none}}
+    .nav-tabs{display:none;align-items:center;gap:0;flex:1;overflow-x:auto}
+    @media(min-width:769px){.nav-tabs{display:flex}}
+    .nav-tab{padding:0 var(--sp-4);height:64px;display:flex;align-items:center;font-size:var(--fs-body-sm);font-weight:600;color:var(--c-slate);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s}
+    .nav-tab:hover,.nav-tab.active{color:var(--c-ink);border-bottom-color:var(--c-ink)}
+    .btn-subscribe{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;background:var(--c-accent);color:#fff;border-radius:var(--r-sm);font-size:var(--fs-body-sm);font-weight:700;min-height:44px;transition:opacity .2s}
+    .btn-subscribe:hover{opacity:.9}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;background:var(--c-accent);color:#fff;border-radius:var(--r-sm);font-size:var(--fs-body);font-weight:700;min-height:48px;border:none;cursor:pointer;transition:opacity .2s}
+    .btn-primary:hover{opacity:.9}
+    /* Drawer */
+    .drawer-overlay{position:fixed;inset:0;background:rgba(28,25,23,.4);z-index:150;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .drawer-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;left:0;width:min(320px,85vw);height:100vh;background:var(--c-surface);z-index:160;transform:translateX(-100%);transition:transform .3s var(--ease);overflow-y:auto;padding:var(--sp-5)}
+    .drawer.open{transform:translateX(0)}
+    .drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-6)}
+    .drawer-search{width:100%;height:44px;border:1.5px solid var(--c-border);border-radius:var(--r-md);padding:0 var(--sp-4);font-family:var(--font-ui);margin-bottom:var(--sp-5)}
+    .drawer-item{border-bottom:1px solid var(--c-border)}
+    .drawer-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:var(--sp-4) 0;font-weight:700;font-size:var(--fs-body);color:var(--c-ink)}
+    .drawer-sub{overflow:hidden;max-height:0;transition:max-height .3s var(--ease)}
+    .drawer-sub a{display:block;padding:8px 0 8px var(--sp-4);font-size:var(--fs-body-sm);color:var(--c-slate)}
+    .drawer-sub a:hover{color:var(--c-accent)}
+    .drawer-cta{margin-top:var(--sp-6);width:100%}
+    /* Ad */
+    .ad-slot{display:flex;justify-content:center;padding:var(--sp-4) 0;background:var(--c-page)}
+    .ad-leaderboard{display:none}
+    .ad-mobile-banner{display:flex}
+    .ad-placeholder{background:var(--c-elevated);border:1px dashed var(--c-border);display:flex;align-items:center;justify-content:center;color:var(--c-dust);font-size:var(--fs-caption)}
+    @media(min-width:769px){.ad-leaderboard{display:flex}.ad-mobile-banner{display:none}}
+    /* Hero */
+    .hero-section{background:var(--c-surface);padding:var(--sp-7) 0}
+    @media(min-width:769px){.hero-section{padding:var(--sp-8) 0}}
+    .hero-magazine-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5)}
+    @media(min-width:769px){.hero-magazine-grid{grid-template-columns:3fr 2fr}.hero-feature{grid-row:1/3}.hero-side-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}}
+    .card-feature{position:relative;border-radius:var(--r-lg);overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .card-feature:hover{transform:translateY(-2px);box-shadow:var(--sh-3)}
+    .card-feature .card-image{aspect-ratio:3/2;position:relative}
+    .card-feature .card-image img{width:100%;height:100%;object-fit:cover}
+    .card-feature .card-scrim{position:absolute;bottom:0;left:0;right:0;height:65%;background:rgba(28,25,23,.72)}
+    .card-feature .card-body{position:absolute;bottom:0;left:0;right:0;padding:var(--sp-5);color:#fff}
+    .card-feature .card-headline{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;line-height:var(--lh-tight);margin:var(--sp-2) 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .card-feature .card-excerpt{font-size:var(--fs-body);opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:var(--sp-3)}
+    .card-feature .card-meta{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-caption);opacity:.85}
+    .card-feature .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+    .card-article-standard{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .card-article-standard:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+    .card-article-standard .card-image{aspect-ratio:3/2;overflow:hidden}
+    .card-article-standard .card-image img{width:100%;height:100%;object-fit:cover}
+    .card-article-standard .card-body{padding:var(--sp-5)}
+    .card-article-standard .card-headline{font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600;line-height:var(--lh-tight);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:var(--sp-2)}
+    .card-article-standard .card-excerpt{font-size:var(--fs-body);color:var(--c-slate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:var(--sp-3)}
+    .card-article-standard .card-meta{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-caption);color:var(--c-dust)}
+    .card-article-standard .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+    /* Trust bar */
+    .trust-bar{background:var(--c-tint);padding:var(--sp-6) 0;text-align:center}
+    .trust-bar__headline{font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;margin-bottom:var(--sp-5)}
+    .trust-bar__stats{display:flex;justify-content:center;gap:var(--sp-8);flex-wrap:wrap}
+    .stat-number{display:block;font-family:var(--font-mono);font-size:var(--fs-data-lg);color:var(--c-accent);line-height:var(--lh-data);font-weight:500}
+    .stat-label{display:block;font-size:var(--fs-body-sm);color:var(--c-slate);text-transform:uppercase;letter-spacing:.05em;margin-top:var(--sp-2)}
+    /* Sections */
+    section{padding:var(--sp-7) 0}
+    @media(min-width:769px){section{padding:var(--sp-8) 0}}
+    .bg-surface{background:var(--c-surface)}.bg-page{background:var(--c-page)}.bg-tint{background:var(--c-tint)}
+    .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:var(--sp-6);gap:var(--sp-4);flex-wrap:wrap}
+    .section-sub{font-size:var(--fs-body);color:var(--c-slate);margin-top:4px}
+    .see-all-link{font-size:var(--fs-body-sm);color:var(--c-accent);font-weight:600;white-space:nowrap}
+    .see-all-link:hover{text-decoration:underline}
+    .cards-grid--3col{display:grid;grid-template-columns:1fr;gap:var(--sp-5)}
+    @media(min-width:640px){.cards-grid--3col{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.cards-grid--3col{grid-template-columns:repeat(3,1fr)}}
+    .cards-grid--4col{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+    @media(min-width:1024px){.cards-grid--4col{grid-template-columns:repeat(4,1fr)}}
+    /* Editors picks */
+    .editors-picks-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-4)}
+    @media(min-width:640px){.editors-picks-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.editors-picks-grid{grid-template-columns:repeat(4,1fr)}}
+    .pick-item{display:flex;gap:var(--sp-4);padding:var(--sp-4);border:1px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface);transition:box-shadow .2s}
+    .pick-item:hover{box-shadow:var(--sh-2)}
+    .pick-rank{font-family:var(--font-mono);font-size:var(--fs-h3);font-weight:500;color:var(--c-accent);line-height:1;flex-shrink:0;width:36px}
+    .pick-label{font-size:var(--fs-caption);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c-accent);display:block;margin-bottom:4px}
+    .pick-name{font-weight:700;font-size:var(--fs-body);margin-bottom:4px}
+    .pick-price{font-family:var(--font-mono);font-size:var(--fs-body-sm);color:var(--c-slate);margin-bottom:var(--sp-2)}
+    .pick-link{font-size:var(--fs-caption);color:var(--c-accent);font-weight:600}
+    .tested-badge-sm{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--c-accent);background:var(--c-tint);padding:2px 6px;border-radius:var(--r-sm);margin-bottom:6px}
+    .tested-badge-sm svg{width:12px;height:12px}
+    /* Room inspiration */
+    .card-room{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--c-border);background:var(--c-surface);transition:transform .2s,box-shadow .2s}
+    .card-room:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+    .card-room .room-image{position:relative;aspect-ratio:3/2}
+    .card-room .room-image img{width:100%;height:100%;object-fit:cover}
+    .card-room .save-btn{position:absolute;top:var(--sp-3);right:var(--sp-3);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:var(--c-ink);transition:opacity .2s}
+    .card-room:hover .save-btn{opacity:1}
+    .card-room .room-tag{position:absolute;bottom:var(--sp-3);left:var(--sp-3)}
+    .card-room .style-tags{padding:var(--sp-4);display:flex;flex-wrap:wrap;gap:6px}
+    .style-pill{font-size:var(--fs-caption);color:var(--c-slate);background:var(--c-page);padding:4px 10px;border-radius:var(--r-pill);border:1px solid var(--c-border)}
+    /* Editorial feature */
+    .editorial-feature{display:grid;grid-template-columns:1fr;gap:0;background:var(--c-surface);border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--c-border)}
+    @media(min-width:769px){.editorial-feature{grid-template-columns:3fr 2fr}}
+    .editorial-feature img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+    .editorial-feature-content{padding:var(--sp-6);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-4)}
+    .editorial-feature-content h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;line-height:var(--lh-snug)}
+    .editorial-feature-content p{font-size:var(--fs-body-lg);color:var(--c-slate);line-height:var(--lh-relaxed)}
+    /* Expert strip */
+    .expert-strip-scroll{display:flex;gap:var(--sp-5);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--sp-2)}
+    .expert-strip-scroll::-webkit-scrollbar{display:none}
+    .expert-card{flex-shrink:0;width:160px;text-align:center}
+    .expert-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto var(--sp-3)}
+    .expert-name{font-size:var(--fs-body-sm);font-weight:700;color:var(--c-ink)}
+    .expert-role{font-size:var(--fs-caption);color:var(--c-dust);margin-top:2px;line-height:var(--lh-tight)}
+    /* Seasonal */
+    .season-label{font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:.08em;color:var(--c-accent);margin-bottom:var(--sp-2);font-weight:700}
+    /* Video */
+    .video-strip-scroll{display:flex;gap:var(--sp-5);overflow-x:auto;scrollbar-width:none}
+    .video-strip-scroll::-webkit-scrollbar{display:none}
+    .video-card{flex-shrink:0;width:280px}
+    .video-thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden}
+    .video-thumb img{width:100%;height:100%;object-fit:cover}
+    .video-play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .video-title{font-weight:600;font-size:var(--fs-body);margin-top:var(--sp-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .video-meta{font-size:var(--fs-caption);color:var(--c-dust);margin-top:4px}
+    /* Newsletter */
+    .newsletter-inner{max-width:600px;margin:0 auto;text-align:center}
+    .newsletter-inner h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;margin-bottom:var(--sp-4)}
+    .newsletter-inner>p{color:var(--c-slate);font-size:var(--fs-body-lg);margin-bottom:var(--sp-4)}
+    .newsletter-benefits{text-align:left;max-width:400px;margin:0 auto var(--sp-5);font-size:var(--fs-body);color:var(--c-slate)}
+    .newsletter-benefits li{padding:6px 0;padding-left:var(--sp-5);position:relative}
+    .newsletter-benefits li::before{content:'';position:absolute;left:0;top:12px;width:8px;height:8px;background:var(--c-accent);border-radius:50%}
+    .newsletter-form{display:flex;gap:var(--sp-3);flex-wrap:wrap;justify-content:center;margin-top:var(--sp-5)}
+    .newsletter-input{flex:1;min-width:200px;height:48px;border:1.5px solid var(--c-border);border-radius:var(--r-md);padding:0 var(--sp-4);font-family:var(--font-ui);font-size:var(--fs-body)}
+    .newsletter-input:focus{outline:none;border-color:var(--c-accent)}
+    .newsletter-proof{font-size:var(--fs-caption);color:var(--c-dust);margin-top:var(--sp-4)}
+    /* Recirc */
+    .style-cloud{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
+    .style-cloud a{padding:8px 16px;border:1.5px solid var(--c-border);border-radius:var(--r-pill);font-size:var(--fs-body-sm);color:var(--c-slate);transition:all .2s;min-height:44px;display:inline-flex;align-items:center}
+    .style-cloud a:hover{background:var(--c-accent);border-color:var(--c-accent);color:#fff}
+    /* Footer */
+    .site-footer{background:var(--c-tint);padding:var(--sp-8) 0 var(--sp-5)}
+    .footer-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-6)}
+    @media(min-width:640px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.footer-grid{grid-template-columns:1.5fr repeat(4,1fr)}}
+    .footer-brand .nav-logo{margin-bottom:var(--sp-3)}
+    .footer-brand p{font-size:var(--fs-body-sm);color:var(--c-slate);margin-bottom:var(--sp-4);max-width:260px}
+    .footer-col h4{font-size:var(--fs-caption);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--c-dust);margin-bottom:var(--sp-4)}
+    .footer-col a{display:block;font-size:var(--fs-body-sm);color:var(--c-slate);padding:4px 0;transition:color .2s}
+    .footer-col a:hover{color:var(--c-accent)}
+    .footer-legal{border-top:1px solid var(--c-border);margin-top:var(--sp-6);padding-top:var(--sp-5);display:flex;flex-wrap:wrap;gap:var(--sp-3);font-size:var(--fs-caption);color:var(--c-dust)}
+    .footer-legal a:hover{color:var(--c-accent)}
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-top">
+    <div class="container">
+      <a href="homepage.html" class="nav-logo">Verdant <span>Home</span></a>
+      <div class="nav-util">
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Sign In</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Saved</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search</a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-main">
+    <div class="container">
+      <button class="nav-hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <a href="homepage.html" class="nav-mobile-logo">Verdant <span style="color:var(--c-accent)">Home</span></a>
+      <div class="nav-tabs">
+        <a href="#" class="nav-tab active">Interiors</a>
+        <a href="category.html" class="nav-tab">Garden</a>
+        <a href="#" class="nav-tab">DIY Projects</a>
+        <a href="#" class="nav-tab">Kitchen</a>
+        <a href="#" class="nav-tab">Cleaning</a>
+        <a href="#" class="nav-tab">Organisation</a>
+        <a href="#" class="nav-tab">Shop</a>
+      </div>
+      <a href="#newsletter" class="btn-subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-header">
+    <span class="nav-logo">Verdant <span>Home</span></span>
+    <button id="drawerClose" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <input type="search" class="drawer-search" placeholder="Search Verdant Home..." aria-label="Search">
+  <div class="drawer-item">
+    <button class="drawer-btn" aria-expanded="false" aria-controls="sub-interiors">Interiors<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="drawer-sub" id="sub-interiors"><a href="#">Living Rooms</a><a href="#">Bedrooms</a><a href="#">Bathrooms</a><a href="#">Home Office</a></div>
+  </div>
+  <div class="drawer-item">
+    <button class="drawer-btn" aria-expanded="false" aria-controls="sub-garden">Garden<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="drawer-sub" id="sub-garden"><a href="category.html">Flower Gardens</a><a href="#">Vegetable Gardens</a><a href="#">Container Gardens</a><a href="#">Lawn Care</a></div>
+  </div>
+  <div class="drawer-item">
+    <button class="drawer-btn" aria-expanded="false" aria-controls="sub-diy">DIY Projects<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="drawer-sub" id="sub-diy"><a href="#">Painting &amp; Walls</a><a href="#">Furniture Upcycling</a><a href="#">Weekend Projects</a></div>
+  </div>
+  <a href="#newsletter" class="btn-subscribe drawer-cta">Subscribe Free</a>
+</aside>
+
+<div class="ad-slot ad-mobile-banner"><div class="ad-placeholder" style="width:320px;height:50px">Advertisement</div></div>
+<div class="ad-slot ad-leaderboard"><div class="ad-placeholder" style="width:728px;height:90px">Advertisement</div></div>
+
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-magazine-grid">
+      <article class="card-feature hero-feature">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1616486338812-ee4f4b6a4922?w=900&q=80" alt="Bright modern living room with natural light" loading="eager">
+          <div class="card-scrim"></div>
+          <div class="card-body">
+            <span class="tag tag--overlay">Interiors</span>
+            <h2 class="card-headline">10 Small Living Room Ideas That Make Any Space Feel Bigger</h2>
+            <p class="card-excerpt">Interior designers share their favourite tricks for compact rooms that feel spacious and stylish.</p>
+            <div class="card-meta">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&q=80" alt="">
+              <span>Amanda Garrity · 10 min read</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="hero-side-grid">
+        <article class="card-article-standard">
+          <a href="article.html"><div class="card-image"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Robot vacuum on hardwood floor" loading="lazy"></div>
+          <div class="card-body"><span class="tag">Cleaning</span><h3 class="card-headline">The 12 Best Robot Vacuums We Tested in 2026</h3>
+          <div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 14 min</span></div></div></a>
+        </article>
+        <article class="card-article-standard">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Lush backyard garden" loading="lazy"></div>
+          <div class="card-body"><span class="tag">Garden</span><h3 class="card-headline">How to Start a Vegetable Garden from Scratch</h3>
+          <div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&q=80" alt=""><span>James Hart · 8 min</span></div></div>
+        </article>
+        <article class="card-article-standard">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600&q=80" alt="Modern kitchen design" loading="lazy"></div>
+          <div class="card-body"><span class="tag">Kitchen</span><h3 class="card-headline">Best Stand Mixers: Tested and Ranked by Our Kitchen Team</h3>
+          <div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&q=80" alt=""><span>Elena Park · 12 min</span></div></div>
+        </article>
+        <article class="card-article-standard">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Organised closet" loading="lazy"></div>
+          <div class="card-body"><span class="tag">Organisation</span><h3 class="card-headline">How to Declutter Your Home in 7 Days</h3>
+          <div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&q=80" alt=""><span>Maya Chen · 6 min</span></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-bar">
+  <div class="container">
+    <p class="trust-bar__headline">We Test Products So You Don't Have To</p>
+    <div class="trust-bar__stats">
+      <div class="stat"><span class="stat-number">10,000+</span><span class="stat-label">products tested</span></div>
+      <div class="stat"><span class="stat-number">500+</span><span class="stat-label">expert contributors</span></div>
+      <div class="stat"><span class="stat-number">15</span><span class="stat-label">years of real-home testing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="container">
+    <div class="section-header">
+      <div><h2 class="section-title">Editors' Picks</h2><p class="section-sub">Independently tested by our in-home team</p></div>
+      <a href="article.html" class="see-all-link">See all picks →</a>
+    </div>
+    <div class="editors-picks-grid">
+      <div class="pick-item"><span class="pick-rank">1</span><div>
+        <span class="tested-badge-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Tested</span>
+        <span class="pick-label">Best Overall</span><p class="pick-name">iRobot Roomba j7+</p><p class="pick-price">from $549</p><a href="article.html" class="pick-link">Read Review →</a></div></div>
+      <div class="pick-item"><span class="pick-rank">2</span><div>
+        <span class="tested-badge-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Tested</span>
+        <span class="pick-label">Best Budget</span><p class="pick-name">Shark AI Ultra 2-in-1</p><p class="pick-price">from $399</p><a href="article.html" class="pick-link">Read Review →</a></div></div>
+      <div class="pick-item"><span class="pick-rank">3</span><div>
+        <span class="tested-badge-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Tested</span>
+        <span class="pick-label">Best for Pet Hair</span><p class="pick-name">Roborock S8 Pro Ultra</p><p class="pick-price">from $1,099</p><a href="article.html" class="pick-link">Read Review →</a></div></div>
+      <div class="pick-item"><span class="pick-rank">4</span><div>
+        <span class="tested-badge-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Tested</span>
+        <span class="pick-label">Best Mop Combo</span><p class="pick-name">Dyson V15 Detect</p><p class="pick-price">from $649</p><a href="article.html" class="pick-link">Read Review →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-page">
+  <div class="container">
+    <div class="section-header">
+      <div><h2 class="section-title">Interiors</h2><p class="section-sub">Design ideas for every room in your home</p></div>
+      <a href="#" class="see-all-link">See all Interiors →</a>
+    </div>
+    <div class="cards-grid--3col">
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1618221193310-864276088bd9?w=600&q=80" alt="Scandinavian bedroom" loading="lazy"></div><div class="card-body"><span class="tag">Bedrooms</span><h3 class="card-headline">Best Paint Colours for Small Bedrooms, Per Interior Designers</h3><p class="card-excerpt">Soft hues and clever contrasts that make compact bedrooms feel restful and spacious.</p><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&q=80" alt=""><span>Amanda Garrity · 7 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Minimalist bathroom" loading="lazy"></div><div class="card-body"><span class="tag">Bathrooms</span><h3 class="card-headline">The 25 Best Bathtubs of 2026, According to Our Testers</h3><p class="card-excerpt">We spent 80 hours testing bathtubs in real bathrooms to find the best options.</p><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 16 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80" alt="Cozy home office" loading="lazy"></div><div class="card-body"><span class="tag">Home Office</span><h3 class="card-headline">The Minimalist Bedroom: 8 Ways to Create Calm in Any Space</h3><p class="card-excerpt">Designers reveal how to strip back without losing warmth or personality.</p><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&q=80" alt=""><span>Becky Morgan · 9 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="container">
+    <div class="section-header">
+      <div><h2 class="section-title">Shop the Look</h2><p class="section-sub">Curated by our editors — rooms we love</p></div>
+    </div>
+    <div class="cards-grid--4col">
+      <article class="card-room"><div class="room-image"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Coastal living room" loading="lazy"><button class="save-btn" aria-label="Save"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><span class="tag tag--overlay room-tag">Living Room</span></div><div class="style-tags"><span class="style-pill">Coastal</span><span class="style-pill">Minimalist</span><span class="style-pill">Light Wood</span></div></article>
+      <article class="card-room"><div class="room-image"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Modern kitchen" loading="lazy"><button class="save-btn" aria-label="Save"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><span class="tag tag--overlay room-tag">Kitchen</span></div><div class="style-tags"><span class="style-pill">Modern</span><span class="style-pill">Scandinavian</span></div></article>
+      <article class="card-room"><div class="room-image"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Farmhouse bedroom" loading="lazy"><button class="save-btn" aria-label="Save"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><span class="tag tag--overlay room-tag">Bedroom</span></div><div class="style-tags"><span class="style-pill">Farmhouse</span><span class="style-pill">Rustic</span></div></article>
+      <article class="card-room"><div class="room-image"><img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?w=600&q=80" alt="Outdoor patio" loading="lazy"><button class="save-btn" aria-label="Save"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><span class="tag tag--overlay room-tag">Outdoor</span></div><div class="style-tags"><span class="style-pill">Boho</span><span class="style-pill">Coastal</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="container">
+    <div class="editorial-feature">
+      <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf98?w=900&q=80" alt="Coastal grandmother style interior" loading="lazy">
+      <div class="editorial-feature-content">
+        <span class="tag">Featured</span>
+        <h2>Coastal Grandmother Style: How to Bring the Look Home</h2>
+        <p>Linen, wicker, and the colours of the shore. We asked interior designers how to bring this warm, nostalgic aesthetic into any room.</p>
+        <a href="#" class="btn-primary" style="align-self:flex-start">Read the Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-page">
+  <div class="container">
+    <div class="section-header">
+      <div><h2 class="section-title">Garden</h2><p class="section-sub">Growing, planting, and outdoor living</p></div>
+      <a href="category.html" class="see-all-link">See all Garden →</a>
+    </div>
+    <div class="cards-grid--3col">
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1466693906081-39db1ae136ee?w=600&q=80" alt="Flower garden" loading="lazy"></div><div class="card-body"><span class="tag">Flower Gardens</span><h3 class="card-headline">14 Low-Maintenance Houseplants That Thrive Even If You Kill Everything</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&q=80" alt=""><span>James Hart · 11 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1592150621744-aca65f8aac58?w=600&q=80" alt="Container garden on patio" loading="lazy"></div><div class="card-body"><span class="tag">Container Gardens</span><h3 class="card-headline">The Best Planters for Small Balconies and Patios</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&q=80" alt=""><span>Maya Chen · 5 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600&q=80" alt="Vegetable garden beds" loading="lazy"></div><div class="card-body"><span class="tag">Vegetable Gardens</span><h3 class="card-headline">What to Plant in June: A Month-by-Month Garden Calendar</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&q=80" alt=""><span>James Hart · 6 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="container">
+    <div class="section-header"><div><h2 class="section-title">Meet Our Experts</h2><p class="section-sub">Real professionals who test in real homes</p></div></div>
+    <div class="expert-strip-scroll">
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=144&q=80" alt="Amanda Garrity"><p class="expert-name">Amanda Garrity</p><p class="expert-role">Senior Home Editor</p></div>
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=144&q=80" alt="Sarah Mitchell"><p class="expert-name">Sarah Mitchell</p><p class="expert-role">Product Review Specialist</p></div>
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=144&q=80" alt="James Hart"><p class="expert-name">James Hart</p><p class="expert-role">Master Gardener</p></div>
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=144&q=80" alt="Becky Morgan"><p class="expert-name">Becky Morgan</p><p class="expert-role">Interior Design Expert</p></div>
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=144&q=80" alt="Maya Chen"><p class="expert-name">Maya Chen</p><p class="expert-role">DIY &amp; Renovation Expert</p></div>
+      <div class="expert-card"><img class="expert-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=144&q=80" alt="Tom Reeves"><p class="expert-name">Tom Reeves</p><p class="expert-role">Cleaning Lab Tester</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="container">
+    <span class="season-label">Season: Summer</span>
+    <div class="section-header"><div><h2 class="section-title">Summer Garden Projects</h2><p class="section-sub">Fresh ideas for right now</p></div></div>
+    <div class="cards-grid--3col">
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?w=600&q=80" alt="Outdoor dining setup" loading="lazy"></div><div class="card-body"><span class="tag">Outdoor Living</span><h3 class="card-headline">How to Create an Outdoor Dining Room on Any Budget</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&q=80" alt=""><span>Becky Morgan · 8 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80" alt="Raised garden beds" loading="lazy"></div><div class="card-body"><span class="tag">Vegetable Gardens</span><h3 class="card-headline">Build a Raised Bed Garden in One Weekend</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&q=80" alt=""><span>James Hart · 10 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1600047509807-ba8f88d43835?w=600&q=80" alt="String lights on patio" loading="lazy"></div><div class="card-body"><span class="tag">Weekend Projects</span><h3 class="card-headline">How to Repaint Any Room in a Weekend — Step by Step</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&q=80" alt=""><span>Maya Chen · 7 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-page">
+  <div class="container">
+    <div class="section-header"><div><h2 class="section-title">DIY Projects</h2><p class="section-sub">Step-by-step guides for weekend warriors</p></div><a href="#" class="see-all-link">See all DIY →</a></div>
+    <div class="cards-grid--3col">
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80" alt="Painting a wall" loading="lazy"></div><div class="card-body"><span class="tag">Painting</span><h3 class="card-headline">Before &amp; After: A Dark Kitchen Becomes Light and Airy</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&q=80" alt=""><span>Maya Chen · 12 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1595428774223-ef26aee29845?w=600&q=80" alt="Built-in shelving" loading="lazy"></div><div class="card-body"><span class="tag">Storage</span><h3 class="card-headline">Built-In Shelving Ideas That Add Storage Without Renovating</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&q=80" alt=""><span>Becky Morgan · 9 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&q=80" alt="Pendant lighting" loading="lazy"></div><div class="card-body"><span class="tag">Lighting</span><h3 class="card-headline">How to Install a Pendant Light Without Calling an Electrician</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&q=80" alt=""><span>Tom Reeves · 6 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="container">
+    <div class="section-header"><div><h2 class="section-title">Watch &amp; Be Inspired</h2><p class="section-sub">Tutorials, room tours, and garden guides</p></div></div>
+    <div class="video-strip-scroll">
+      <article class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1616486338812-ee4f4b6a4922?w=560&q=80" alt="" loading="lazy"><div class="video-play-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-ink)"><path d="M8 5v14l11-7z"/></svg></div></div><p class="video-title">Small Living Room Makeover in 48 Hours</p><p class="video-meta">5:32 · 12K views</p></article>
+      <article class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=560&q=80" alt="" loading="lazy"><div class="video-play-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-ink)"><path d="M8 5v14l11-7z"/></svg></div></div><p class="video-title">Spring Garden Tour: What to Plant Now</p><p class="video-meta">8:14 · 24K views</p></article>
+      <article class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=560&q=80" alt="" loading="lazy"><div class="video-play-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-ink)"><path d="M8 5v14l11-7z"/></svg></div></div><p class="video-title">Kitchen Organisation: Pantry Reset Guide</p><p class="video-meta">6:45 · 18K views</p></article>
+      <article class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=560&q=80" alt="" loading="lazy"><div class="video-play-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-ink)"><path d="M8 5v14l11-7z"/></svg></div></div><p class="video-title">Deep Clean a Bathroom in 30 Minutes</p><p class="video-meta">4:20 · 31K views</p></article>
+      <article class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=560&q=80" alt="" loading="lazy"><div class="video-play-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-ink)"><path d="M8 5v14l11-7z"/></svg></div></div><p class="video-title">Weekend DIY: Build a Floating Shelf</p><p class="video-meta">7:08 · 9K views</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint" id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <h2>Get the Best Home Ideas in Your Inbox</h2>
+      <p>Weekly inspiration, expert tips, and our editors' favourite finds — delivered every Thursday.</p>
+      <ul class="newsletter-benefits"><li>Seasonal project guides tailored to your climate</li><li>Exclusive product test results before they publish</li><li>Room makeover ideas from real homes</li></ul>
+      <form class="newsletter-form" onsubmit="event.preventDefault()"><input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Email"><button type="submit" class="btn-primary">Subscribe</button></form>
+      <p class="newsletter-proof">Join 2.1 million home enthusiasts</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-page">
+  <div class="container">
+    <div class="section-header"><div><h2 class="section-title">Cleaning</h2><p class="section-sub">Guides, tips, and product reviews</p></div><a href="#" class="see-all-link">See all Cleaning →</a></div>
+    <div class="cards-grid--3col">
+      <article class="card-article-standard"><a href="article.html"><div class="card-image"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Robot vacuum" loading="lazy"></div><div class="card-body"><span class="tag">Vacuums</span><h3 class="card-headline">The 12 Best Robot Vacuums We Tested in 2026</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 14 min</span></div></div></a></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="Cleaning supplies" loading="lazy"></div><div class="card-body"><span class="tag">Deep Cleaning</span><h3 class="card-headline">How to Clean Grout Without Scrubbing for Hours</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&q=80" alt=""><span>Tom Reeves · 5 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="Air purifier" loading="lazy"></div><div class="card-body"><span class="tag">Air Quality</span><h3 class="card-headline">The 8 Best Air Purifiers We've Actually Tested</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 11 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="container">
+    <h2 class="section-title">Discover by Style</h2>
+    <div class="style-cloud">
+      <a href="#">Modern</a><a href="#">Scandinavian</a><a href="#">Coastal</a><a href="#">Rustic</a><a href="#">Maximalist</a><a href="#">Minimalist</a><a href="#">Industrial</a><a href="#">Boho</a><a href="#">Farmhouse</a><a href="#">Japandi</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="homepage.html" class="nav-logo">Verdant <span>Home</span></a><p>Real homes, real projects. Inspiring, practical advice for every room and garden.</p><a href="#newsletter" class="btn-subscribe">Subscribe Free</a></div>
+      <div class="footer-col"><h4>Interiors</h4><a href="#">Living Rooms</a><a href="#">Bedrooms</a><a href="#">Bathrooms</a><a href="#">Home Office</a></div>
+      <div class="footer-col"><h4>Garden</h4><a href="category.html">Flower Gardens</a><a href="#">Vegetable Gardens</a><a href="#">Container Gardens</a><a href="#">Lawn Care</a></div>
+      <div class="footer-col"><h4>DIY</h4><a href="#">Painting</a><a href="#">Storage</a><a href="#">Furniture</a><a href="#">Lighting</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+    <div class="footer-legal"><span>&copy; 2026 Verdant Home</span><a href="#">Privacy Policy</a><a href="#">Accessibility</a><a href="#">Do Not Sell My Info</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const overlay=document.getElementById('drawerOverlay'),drawer=document.getElementById('mobileDrawer'),menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('drawerClose');
+  function openDrawer(){overlay.classList.add('open');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+  function closeDrawer(){overlay.classList.remove('open');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+  menuBtn.addEventListener('click',openDrawer);closeBtn.addEventListener('click',closeDrawer);overlay.addEventListener('click',closeDrawer);
+  function collapseAllSubs(except){document.querySelectorAll('.drawer-sub').forEach(s=>{s.style.maxHeight='0px'});document.querySelectorAll('.drawer-btn').forEach(b=>{if(b!==except)b.setAttribute('aria-expanded','false')})}
+  document.querySelectorAll('.drawer-btn').forEach(btn=>{
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      const isOpen=this.getAttribute('aria-expanded')==='true';
+      const sub=document.getElementById(this.getAttribute('aria-controls'));
+      collapseAllSubs(this);
+      this.setAttribute('aria-expanded',isOpen?'false':'true');
+      sub.style.maxHeight=isOpen?'0px':sub.scrollHeight+'px';
+    });
+  });
+})();
+</script>
+</body>
+</html>

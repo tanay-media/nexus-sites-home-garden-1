@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 12 Best Robot Vacuums We Tested in 2026 | Verdant Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --c-accent:#0F766E;--c-tint:#F0FDFA;--c-ink:#1C1917;--c-slate:#57534E;--c-dust:#78716C;
+      --c-border:#E7E5E4;--c-surface:#FFFFFF;--c-elevated:#F4F4F1;--c-page:#FAFAF8;
+      --c-tag-bg:#CCFBF1;--c-tag-text:#0F766E;
+      --font-display:'Fraunces',Georgia,serif;--font-ui:'Nunito',sans-serif;--font-mono:'JetBrains Mono',monospace;
+      --fs-h1:clamp(1.875rem,4vw,2.75rem);--fs-h2:clamp(1.5rem,3vw,1.875rem);--fs-h3:1.5rem;--fs-h4:1.375rem;
+      --fs-h6:.875rem;--fs-body:1rem;--fs-body-lg:1.125rem;--fs-body-sm:.875rem;--fs-caption:.8125rem;
+      --sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.25rem;--sp-6:1.5rem;--sp-7:2rem;--sp-8:2.5rem;--sp-10:3.5rem;
+      --r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;
+      --lh-tight:1.25;--lh-snug:1.35;--lh-relaxed:1.6;--lh-loose:1.7;
+      --ease:cubic-bezier(.4,0,.2,1);--max-w:1280px;--nav-h:56px;
+    }
+    @media(min-width:769px){:root{--nav-h:108px}}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-ui);font-size:var(--fs-body);color:var(--c-ink);background:var(--c-page);line-height:var(--lh-relaxed);-webkit-font-smoothing:antialiased;padding-top:var(--nav-h)}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    ul{list-style:none}
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 var(--sp-4)}
+    @media(min-width:769px){.container{padding:0 var(--sp-5)}}
+    h1,h2{font-family:var(--font-display);font-weight:600;line-height:var(--lh-tight)}
+    .tag{display:inline-block;font-family:var(--font-ui);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c-tag-bg);color:var(--c-tag-text);padding:3px 8px;border-radius:var(--r-sm);margin-bottom:var(--sp-3)}
+    .reading-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:var(--c-accent);z-index:200;transition:width .1s linear}
+    /* Nav (shared) */
+    .site-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--c-surface);border-bottom:1px solid var(--c-border)}
+    .nav-top{display:none;background:var(--c-elevated);height:44px;align-items:center}
+    @media(min-width:769px){.nav-top{display:flex}}
+    .nav-top .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .nav-logo{font-family:var(--font-display);font-size:1.375rem;font-weight:600}
+    .nav-logo span{color:var(--c-accent)}
+    .nav-util{display:flex;align-items:center;gap:var(--sp-5);font-size:var(--fs-body-sm);color:var(--c-slate)}
+    .nav-util a{display:flex;align-items:center;gap:6px}
+    .nav-util a:hover{color:var(--c-accent)}
+    .nav-util svg{width:18px;height:18px}
+    .nav-main{height:56px;display:flex;align-items:center}
+    @media(min-width:769px){.nav-main{height:64px}}
+    .nav-main .container{display:flex;align-items:center;justify-content:space-between;width:100%;gap:var(--sp-4)}
+    .nav-mobile-logo{font-family:var(--font-display);font-size:1.25rem;font-weight:600}
+    @media(min-width:769px){.nav-mobile-logo{display:none}}
+    .nav-hamburger{display:flex;width:44px;height:44px;align-items:center;justify-content:center}
+    @media(min-width:769px){.nav-hamburger{display:none}}
+    .nav-tabs{display:none;align-items:center;flex:1}
+    @media(min-width:769px){.nav-tabs{display:flex}}
+    .nav-tab{padding:0 var(--sp-4);height:64px;display:flex;align-items:center;font-size:var(--fs-body-sm);font-weight:600;color:var(--c-slate);border-bottom:2px solid transparent;white-space:nowrap}
+    .nav-tab:hover,.nav-tab.active{color:var(--c-ink);border-bottom-color:var(--c-ink)}
+    .btn-subscribe{display:inline-flex;align-items:center;padding:10px 20px;background:var(--c-accent);color:#fff;border-radius:var(--r-sm);font-size:var(--fs-body-sm);font-weight:700;min-height:44px}
+    .btn-primary{padding:12px 24px;background:var(--c-accent);color:#fff;border-radius:var(--r-sm);font-weight:700;min-height:48px;border:none;cursor:pointer;font-family:var(--font-ui)}
+    .drawer-overlay{position:fixed;inset:0;background:rgba(28,25,23,.4);z-index:150;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .drawer-overlay.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;left:0;width:min(320px,85vw);height:100vh;background:var(--c-surface);z-index:160;transform:translateX(-100%);transition:transform .3s;overflow-y:auto;padding:var(--sp-5)}
+    .drawer.open{transform:translateX(0)}
+    .drawer-header{display:flex;justify-content:space-between;margin-bottom:var(--sp-6)}
+    .drawer-search{width:100%;height:44px;border:1.5px solid var(--c-border);border-radius:var(--r-md);padding:0 var(--sp-4);margin-bottom:var(--sp-5);font-family:var(--font-ui)}
+    .drawer-item{border-bottom:1px solid var(--c-border)}
+    .drawer-btn{width:100%;display:flex;justify-content:space-between;padding:var(--sp-4) 0;font-weight:700}
+    .drawer-sub{overflow:hidden;max-height:0;transition:max-height .3s}
+    .drawer-sub a{display:block;padding:8px 0 8px var(--sp-4);font-size:var(--fs-body-sm);color:var(--c-slate)}
+    .drawer-cta{margin-top:var(--sp-6);width:100%}
+    /* Article layout */
+    .article-content-area{max-width:1280px;margin:0 auto;padding:var(--sp-7) var(--sp-4)}
+    @media(min-width:769px){.article-content-area{padding:var(--sp-8) var(--sp-5)}}
+    .breadcrumb{font-size:var(--fs-caption);color:var(--c-slate);margin-bottom:var(--sp-5);display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+    .breadcrumb a:hover{color:var(--c-accent)}
+    .breadcrumb-current{color:var(--c-ink)}
+    .article-header{max-width:720px;margin-bottom:var(--sp-6)}
+    .article-header h1{margin-bottom:var(--sp-4)}
+    .article-deck{font-size:var(--fs-body-lg);color:var(--c-slate);line-height:var(--lh-relaxed);margin-bottom:var(--sp-5);max-width:680px}
+    .article-meta{font-size:var(--fs-body-sm);color:var(--c-slate);margin-bottom:var(--sp-4);display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+    .article-meta a{color:var(--c-accent);font-weight:600}
+    .byline-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+    .byline-row{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+    .byline-name{font-weight:700;color:var(--c-ink)}
+    .share-bar{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+    .share-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--sp-3);border:1.5px solid var(--c-border);border-radius:var(--r-sm);font-size:var(--fs-caption);color:var(--c-slate);gap:6px}
+    .share-btn:hover{border-color:var(--c-accent);color:var(--c-accent)}
+    .share-btn svg{width:20px;height:20px}
+    .in-this-article{background:var(--c-elevated);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-6);max-width:720px}
+    .in-this-article h3{font-family:var(--font-ui);font-size:var(--fs-h6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--sp-3)}
+    .in-this-article a{display:block;font-size:var(--fs-body);color:var(--c-accent);padding:4px 0;border-bottom:1px solid var(--c-border)}
+    .top-picks{background:var(--c-elevated);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-7);max-width:720px}
+    .top-picks>h2{font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;margin-bottom:var(--sp-4)}
+    .top-picks-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-4)}
+    @media(min-width:480px){.top-picks-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.top-picks-grid{grid-template-columns:repeat(4,1fr)}}
+    .top-pick-card{background:var(--c-surface);border-radius:var(--r-lg);padding:var(--sp-4);border:1px solid var(--c-border)}
+    .pick-label{font-size:var(--fs-caption);font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--c-accent);display:block;margin-bottom:var(--sp-2)}
+    .pick-name{font-weight:600;font-size:var(--fs-body);margin-bottom:var(--sp-2)}
+    .pick-price{font-family:var(--font-mono);font-size:var(--fs-body-sm);color:var(--c-slate);margin-bottom:var(--sp-3)}
+    .pick-link{font-size:var(--fs-caption);color:var(--c-accent);display:flex;align-items:center;gap:4px}
+    .article-layout-b{display:grid;grid-template-columns:1fr;gap:var(--sp-6)}
+    @media(min-width:1024px){.article-layout-b{grid-template-columns:260px 1fr;align-items:start}}
+    .article-sidebar-left{position:sticky;top:calc(var(--nav-h) + var(--sp-5));max-height:calc(100vh - var(--nav-h) - var(--sp-10));overflow-y:auto;scrollbar-width:none;display:none}
+    @media(min-width:1024px){.article-sidebar-left{display:block}}
+    .sidebar-toc h4{font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:.08em;color:var(--c-dust);margin-bottom:var(--sp-3)}
+    .sidebar-toc a{display:block;font-size:var(--fs-body-sm);color:var(--c-slate);padding:6px 0 6px var(--sp-4);border-left:2px solid var(--c-border);transition:all .2s}
+    .sidebar-toc a.active,.sidebar-toc a:hover{color:var(--c-accent);border-left-color:var(--c-accent)}
+    .sidebar-ad{margin-top:var(--sp-6);background:var(--c-elevated);border:1px dashed var(--c-border);height:250px;display:flex;align-items:center;justify-content:center;color:var(--c-dust);font-size:var(--fs-caption)}
+    .article-body{font-family:var(--font-ui)}
+    .article-body p{font-size:var(--fs-body-lg);line-height:var(--lh-loose);margin-bottom:var(--sp-5);color:var(--c-ink)}
+    .article-body h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;margin:var(--sp-8) 0 var(--sp-4);scroll-margin-top:calc(var(--nav-h) + var(--sp-4))}
+    .article-body h3{font-family:var(--font-ui);font-size:var(--fs-h3);font-weight:600;margin:var(--sp-6) 0 var(--sp-3)}
+    .article-body h4{font-family:var(--font-ui);font-size:var(--fs-body);font-weight:700;margin:var(--sp-4) 0 var(--sp-3)}
+    .product-entry{margin:var(--sp-5) 0 var(--sp-7)}
+    .product-image-wrap{position:relative;aspect-ratio:4/3;background:#F8F8F6;border-radius:var(--r-lg);overflow:hidden;margin-bottom:var(--sp-5)}
+    .product-image-wrap img{width:100%;height:100%;object-fit:contain;padding:var(--sp-4)}
+    .tested-badge{position:absolute;top:var(--sp-3);right:var(--sp-3);background:var(--c-tint);color:var(--c-accent);font-size:var(--fs-caption);font-weight:600;padding:4px 8px;border-radius:var(--r-sm);display:flex;align-items:center;gap:4px}
+    .tested-badge svg{width:14px;height:14px}
+    .retailer-block{border:1px solid var(--c-border);border-radius:var(--r-md);overflow:hidden;margin-bottom:var(--sp-5)}
+    .retailer-row{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 var(--sp-4);border-bottom:1px solid var(--c-border);gap:var(--sp-3);flex-wrap:wrap}
+    .retailer-row:last-child{border-bottom:none}
+    .retailer-name{font-size:var(--fs-body);color:var(--c-slate);flex:1}
+    .retailer-price{font-family:var(--font-mono);font-size:var(--fs-body-sm);color:var(--c-ink);font-weight:500}
+    .retailer-buy{font-size:var(--fs-caption);padding:6px 12px;border:1.5px solid var(--c-border);border-radius:var(--r-sm);color:var(--c-ink);white-space:nowrap}
+    .retailer-buy:hover{border-color:var(--c-accent);color:var(--c-accent)}
+    .product-specs{font-size:var(--fs-caption);color:var(--c-dust);display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
+    .product-specs span:not(:first-child)::before{content:'·';margin-right:var(--sp-2);color:var(--c-border)}
+    .other-picks{background:var(--c-elevated);border-radius:var(--r-md);padding:var(--sp-4);margin-top:var(--sp-4)}
+    .other-picks ul{list-style:disc;margin-left:var(--sp-5)}
+    .other-picks li{font-size:var(--fs-body-sm);padding:4px 0;color:var(--c-slate)}
+    .other-picks a{color:var(--c-accent)}
+    .why-trust{background:var(--c-elevated);border-radius:var(--r-xl);padding:var(--sp-6);margin:var(--sp-8) 0}
+    .why-trust h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;margin-bottom:var(--sp-4)}
+    .why-trust-editor{display:flex;gap:var(--sp-4);align-items:flex-start;margin:var(--sp-4) 0}
+    .why-trust-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .why-trust-experts h3{font-family:var(--font-ui);font-size:var(--fs-h6);text-transform:uppercase;letter-spacing:.05em;margin:var(--sp-5) 0 var(--sp-3)}
+    .why-trust-experts li{display:flex;align-items:flex-start;gap:var(--sp-2);font-size:var(--fs-body);padding:var(--sp-2) 0;border-bottom:1px solid var(--c-border)}
+    .why-trust-experts svg{width:18px;height:18px;color:var(--c-accent);flex-shrink:0;margin-top:2px}
+    .related-section{padding:var(--sp-8) 0;background:var(--c-surface);margin-top:var(--sp-8)}
+    .section-title{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;margin-bottom:var(--sp-6)}
+    .cards-grid--4col{display:grid;grid-template-columns:1fr;gap:var(--sp-5)}
+    @media(min-width:640px){.cards-grid--4col{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.cards-grid--4col{grid-template-columns:repeat(4,1fr)}}
+    .card-article-standard{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .card-article-standard:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(28,25,23,.08)}
+    .card-article-standard .card-image{aspect-ratio:3/2;overflow:hidden}
+    .card-article-standard .card-image img{width:100%;height:100%;object-fit:cover}
+    .card-article-standard .card-body{padding:var(--sp-5)}
+    .card-article-standard .card-headline{font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600;line-height:var(--lh-tight);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:var(--sp-2)}
+    .card-article-standard .card-meta{font-size:var(--fs-caption);color:var(--c-dust);display:flex;align-items:center;gap:var(--sp-2)}
+    .card-article-standard .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+    .site-footer{background:var(--c-tint);padding:var(--sp-8) 0 var(--sp-5)}
+    .footer-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-6)}
+    @media(min-width:640px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.footer-grid{grid-template-columns:1.5fr repeat(4,1fr)}}
+    .footer-brand p{font-size:var(--fs-body-sm);color:var(--c-slate);margin:var(--sp-3) 0 var(--sp-4);max-width:260px}
+    .footer-col h4{font-size:var(--fs-caption);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--c-dust);margin-bottom:var(--sp-4)}
+    .footer-col a{display:block;font-size:var(--fs-body-sm);color:var(--c-slate);padding:4px 0}
+    .footer-col a:hover{color:var(--c-accent)}
+    .footer-legal{border-top:1px solid var(--c-border);margin-top:var(--sp-6);padding-top:var(--sp-5);display:flex;flex-wrap:wrap;gap:var(--sp-3);font-size:var(--fs-caption);color:var(--c-dust)}
+  </style>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-top"><div class="container">
+    <a href="homepage.html" class="nav-logo">Verdant <span>Home</span></a>
+    <div class="nav-util">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Sign In</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search</a>
+    </div>
+  </div></div>
+  <div class="nav-main"><div class="container">
+    <button class="nav-hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <a href="homepage.html" class="nav-mobile-logo">Verdant <span style="color:var(--c-accent)">Home</span></a>
+    <div class="nav-tabs">
+      <a href="#" class="nav-tab">Interiors</a><a href="category.html" class="nav-tab">Garden</a><a href="#" class="nav-tab">DIY Projects</a>
+      <a href="#" class="nav-tab active">Cleaning</a><a href="#" class="nav-tab">Kitchen</a><a href="#" class="nav-tab">Organisation</a><a href="#" class="nav-tab">Shop</a>
+    </div>
+    <a href="homepage.html#newsletter" class="btn-subscribe">Subscribe</a>
+  </div></div>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-header"><span class="nav-logo">Verdant <span>Home</span></span><button id="drawerClose" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <input type="search" class="drawer-search" placeholder="Search..." aria-label="Search">
+  <div class="drawer-item"><button class="drawer-btn" aria-expanded="false" aria-controls="sub-clean">Cleaning<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer-sub" id="sub-clean"><a href="article.html">Robot Vacuums</a><a href="#">Deep Cleaning</a></div></div>
+  <a href="homepage.html#newsletter" class="btn-subscribe drawer-cta">Subscribe</a>
+</aside>
+
+<main class="article-content-area">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="homepage.html">Home</a><span>›</span><a href="#">Cleaning</a><span>›</span><span class="breadcrumb-current">The 12 Best Robot Vacuums We Tested in 2026</span></nav>
+
+  <header class="article-header">
+    <span class="tag">Vacuums</span>
+    <h1>The 12 Best Robot Vacuums We Tested in 2026</h1>
+    <p class="article-deck">We ran 12 robot vacuums through 240 hours of real-home testing — across hardwood, carpet, and pet hair — to find the models worth your money.</p>
+    <div class="byline-row">
+      <img class="byline-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Sarah Mitchell">
+      <div><span class="byline-name">Sarah Mitchell</span><br><span style="font-size:var(--fs-body-sm);color:var(--c-slate)">Senior Home Editor · Product Review Specialist</span></div>
+    </div>
+    <p class="article-meta">Updated June 5, 2026 · 14 min read · <a href="#why-trust-us">Why Trust Us</a></p>
+    <div class="share-bar">
+      <button class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Link</button>
+      <button class="share-btn" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+      <button class="share-btn" aria-label="Share on Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></button>
+      <button class="share-btn" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="in-this-article" aria-label="Jump to section">
+    <h3>In This Article</h3>
+    <a href="#top-picks">Our Top Picks</a>
+    <a href="#best-overall">Best Overall</a>
+    <a href="#best-budget">Best Budget</a>
+    <a href="#best-pet-hair">Best for Pet Hair</a>
+    <a href="#best-mop-combo">Best Mop Combo</a>
+    <a href="#what-to-look-for">What to Look For</a>
+    <a href="#why-trust-us">Why Trust Us</a>
+  </nav>
+
+  <section class="top-picks" id="top-picks">
+    <h2>Our Top Picks</h2>
+    <div class="top-picks-grid">
+      <div class="top-pick-card"><span class="pick-label">Best Overall</span><p class="pick-name">iRobot Roomba j7+</p><p class="pick-price">from $549</p><a href="#best-overall" class="pick-link">Jump to Review ↓</a></div>
+      <div class="top-pick-card"><span class="pick-label">Best Budget</span><p class="pick-name">Shark AI Ultra 2-in-1</p><p class="pick-price">from $399</p><a href="#best-budget" class="pick-link">Jump to Review ↓</a></div>
+      <div class="top-pick-card"><span class="pick-label">Best for Pet Hair</span><p class="pick-name">Roborock S8 Pro Ultra</p><p class="pick-price">from $1,099</p><a href="#best-pet-hair" class="pick-link">Jump to Review ↓</a></div>
+      <div class="top-pick-card"><span class="pick-label">Best Mop Combo</span><p class="pick-name">Ecovacs Deebot X2 Omni</p><p class="pick-price">from $899</p><a href="#best-mop-combo" class="pick-link">Jump to Review ↓</a></div>
+    </div>
+  </section>
+
+  <div class="article-layout-b">
+    <aside class="article-sidebar-left" aria-label="Table of contents">
+      <nav class="sidebar-toc">
+        <h4>On This Page</h4>
+        <a href="#best-overall">Best Overall</a>
+        <a href="#best-budget">Best Budget</a>
+        <a href="#best-pet-hair">Best for Pet Hair</a>
+        <a href="#best-mop-combo">Best Mop Combo</a>
+        <a href="#what-to-look-for">What to Look For</a>
+        <a href="#why-trust-us">Why Trust Us</a>
+      </nav>
+      <div class="sidebar-ad">Advertisement<br>300 × 250</div>
+    </aside>
+
+    <div class="article-body">
+      <p>Robot vacuums have come a long way from the bump-and-go models of a decade ago. Today's best options map your home, dodge pet bowls, and empty themselves for weeks at a time. We tested 12 leading models in three real homes — with hardwood, low-pile carpet, and two very sheddy golden retrievers — to find the ones that actually deliver.</p>
+
+      <section id="best-overall">
+        <h2>Best Overall Robot Vacuum</h2>
+        <h3>iRobot Roomba j7+</h3>
+        <div class="product-entry">
+          <div class="product-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="iRobot Roomba j7+ robot vacuum" loading="lazy">
+            <span class="tested-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>We Tested This</span>
+          </div>
+          <div class="retailer-block">
+            <div class="retailer-row"><span class="retailer-name">Amazon</span><span class="retailer-price">$549</span><a href="#" class="retailer-buy">Buy at Amazon</a></div>
+            <div class="retailer-row"><span class="retailer-name">Best Buy</span><span class="retailer-price">$599</span><a href="#" class="retailer-buy">Buy at Best Buy</a></div>
+            <div class="retailer-row"><span class="retailer-name">Target</span><span class="retailer-price">$579</span><a href="#" class="retailer-buy">Buy at Target</a></div>
+          </div>
+          <p>The Roomba j7+ earned our top spot for its precision obstacle avoidance — it genuinely steers around cords, socks, and the occasional cat. Paired with the Clean Base auto-empty dock, it ran for six weeks in our tester Sarah's home before needing a bag change.</p>
+          <p>On hardwood it picked up 97% of test debris on the first pass. Carpet performance was nearly as strong, and the app scheduling is intuitive enough that even technophobe testers had it running within minutes.</p>
+          <p class="product-specs"><span>Runtime: 75 min</span><span>Suction: 10× power</span><span>Self-empty: Yes</span><span>Mapping: Smart mapping</span></p>
+        </div>
+        <div class="other-picks"><h4>Other Overall Picks We Like</h4><ul>
+          <li><a href="#">Roborock Q Revo — $699 at Amazon</a></li>
+          <li><a href="#">Shark Matrix Plus — $499 at Best Buy</a></li>
+        </ul></div>
+      </section>
+
+      <section id="best-budget">
+        <h2>Best Budget Robot Vacuum</h2>
+        <h3>Shark AI Ultra 2-in-1</h3>
+        <div class="product-entry">
+          <div class="product-image-wrap">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Shark AI Ultra robot vacuum" loading="lazy">
+            <span class="tested-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>We Tested This</span>
+          </div>
+          <div class="retailer-block">
+            <div class="retailer-row"><span class="retailer-name">Amazon</span><span class="retailer-price">$399</span><a href="#" class="retailer-buy">Buy at Amazon</a></div>
+            <div class="retailer-row"><span class="retailer-name">Target</span><span class="retailer-price">$429</span><a href="#" class="retailer-buy">Buy at Target</a></div>
+            <div class="retailer-row"><span class="retailer-name">Walmart</span><span class="retailer-price">$379</span><a href="#" class="retailer-buy">Buy at Walmart</a></div>
+          </div>
+          <p>You don't need to spend $800 for a capable robot vacuum. The Shark AI Ultra 2-in-1 vacuums and mops, maps rooms reliably, and costs less than half our top pick. It lacks the j7+'s obstacle AI, but for open-plan homes it's a smart buy.</p>
+          <p class="product-specs"><span>Runtime: 60 min</span><span>Mop: Included</span><span>Self-empty: Optional dock</span></p>
+        </div>
+      </section>
+
+      <section id="best-pet-hair">
+        <h2>Best Robot Vacuum for Pet Hair</h2>
+        <h3>Roborock S8 Pro Ultra</h3>
+        <div class="product-entry">
+          <div class="product-image-wrap">
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94cddcc1e?w=800&q=80" alt="Roborock S8 Pro Ultra" loading="lazy">
+            <span class="tested-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>We Tested This</span>
+          </div>
+          <div class="retailer-block">
+            <div class="retailer-row"><span class="retailer-name">Amazon</span><span class="retailer-price">$1,099</span><a href="#" class="retailer-buy">Buy at Amazon</a></div>
+            <div class="retailer-row"><span class="retailer-name">Best Buy</span><span class="retailer-price">$1,149</span><a href="#" class="retailer-buy">Buy at Best Buy</a></div>
+          </div>
+          <p>With two golden retrievers in the test home, the S8 Pro Ultra was the only model that didn't tangle on fur within a week. Its dual rubber brushes resist hair wrap, and the all-in-one dock washes and dries the mop pad automatically.</p>
+          <p class="product-specs"><span>Suction: 6,000 Pa</span><span>Brush: DuoRoller</span><span>Dock: Wash &amp; dry</span></p>
+        </div>
+      </section>
+
+      <section id="best-mop-combo">
+        <h2>Best Robot Vacuum and Mop Combo</h2>
+        <h3>Ecovacs Deebot X2 Omni</h3>
+        <div class="product-entry">
+          <div class="product-image-wrap">
+            <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=800&q=80" alt="Ecovacs Deebot X2 Omni" loading="lazy">
+            <span class="tested-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>We Tested This</span>
+          </div>
+          <div class="retailer-block">
+            <div class="retailer-row"><span class="retailer-name">Amazon</span><span class="retailer-price">$899</span><a href="#" class="retailer-buy">Buy at Amazon</a></div>
+            <div class="retailer-row"><span class="retailer-name">Ecovacs</span><span class="retailer-price">$949</span><a href="#" class="retailer-buy">Buy Direct</a></div>
+          </div>
+          <p>The square front edge lets the X2 Omni reach corners better than round bots. Mopping lifted dried coffee stains on tile after two passes, and the slim profile slid under most sofas without getting stuck.</p>
+          <p class="product-specs"><span>Shape: Square front</span><span>Mop lift: 15mm</span><span>Hot water wash: Yes</span></p>
+        </div>
+      </section>
+
+      <section id="what-to-look-for">
+        <h2>What to Look For in a Robot Vacuum</h2>
+        <p><strong>Suction power</strong> matters most on carpet. Look for at least 2,000 Pa for low-pile rugs; pet owners should aim for 4,000 Pa or higher.</p>
+        <p><strong>Navigation</strong> separates frustrating bots from set-and-forget ones. LiDAR and camera-based mapping create reliable room-by-room cleaning. Random-bounce models are cheaper but miss spots.</p>
+        <p><strong>Self-empty docks</strong> are worth the upgrade if you vacuum daily. Bags typically last 30–60 days and keep dust contained — important for allergy sufferers.</p>
+        <p><strong>Obstacle avoidance</strong> prevents the dreaded "vacuum ate my charging cable" scenario. Premium models use AI vision; mid-range options use infrared sensors.</p>
+      </section>
+
+      <section class="why-trust" id="why-trust-us">
+        <h2>Why Trust Verdant Home?</h2>
+        <div class="why-trust-editor">
+          <img class="why-trust-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=112&q=80" alt="Sarah Mitchell">
+          <p>Sarah Mitchell, Senior Home Editor, spent 10 weeks testing 12 robot vacuums across three real homes with hardwood, carpet, and pets — evaluating pickup performance, noise levels, app reliability, and long-term brush maintenance.</p>
+        </div>
+        <div class="why-trust-experts">
+          <h3>Our Experts</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Tom Reeves</strong> — Cleaning Lab Tester, 8 years product evaluation experience</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Dr. Jane Foster</strong> — Indoor Air Quality Researcher, certified allergist consultant</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<section class="related-section">
+  <div class="container">
+    <h2 class="section-title">More from Verdant Home</h2>
+    <div class="cards-grid--4col">
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="" loading="lazy"></div><div class="card-body"><span class="tag">Air Quality</span><h3 class="card-headline">The 8 Best Air Purifiers We've Actually Tested</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 11 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="" loading="lazy"></div><div class="card-body"><span class="tag">Deep Cleaning</span><h3 class="card-headline">How to Clean Grout Without Scrubbing for Hours</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&q=80" alt=""><span>Tom Reeves · 5 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600&q=80" alt="" loading="lazy"></div><div class="card-body"><span class="tag">Kitchen</span><h3 class="card-headline">Best Stand Mixers: Tested and Ranked by Our Kitchen Team</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=64&q=80" alt=""><span>Elena Park · 12 min</span></div></div></article>
+      <article class="card-article-standard"><div class="card-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="" loading="lazy"></div><div class="card-body"><span class="tag">Bathrooms</span><h3 class="card-headline">The 25 Best Bathtubs of 2026, According to Our Testers</h3><div class="card-meta"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&q=80" alt=""><span>Sarah Mitchell · 16 min</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="homepage.html" class="nav-logo">Verdant <span>Home</span></a><p>Real homes, real projects. Inspiring, practical advice for every room and garden.</p><a href="homepage.html#newsletter" class="btn-subscribe">Subscribe Free</a></div>
+      <div class="footer-col"><h4>Interiors</h4><a href="#">Living Rooms</a><a href="#">Bedrooms</a><a href="#">Bathrooms</a></div>
+      <div class="footer-col"><h4>Garden</h4><a href="category.html">Flower Gardens</a><a href="#">Vegetable Gardens</a><a href="#">Lawn Care</a></div>
+      <div class="footer-col"><h4>Cleaning</h4><a href="article.html">Robot Vacuums</a><a href="#">Deep Cleaning</a><a href="#">Air Purifiers</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="footer-legal"><span>&copy; 2026 Verdant Home</span><a href="#">Privacy Policy</a><a href="#">Accessibility</a><a href="#">Do Not Sell My Info</a></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;document.querySelector('.reading-progress').style.width=(d.scrollTop/h*100)+'%'});
+(function(){
+  const overlay=document.getElementById('drawerOverlay'),drawer=document.getElementById('mobileDrawer'),menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('drawerClose');
+  function openD(){overlay.classList.add('open');drawer.classList.add('open');document.body.style.overflow='hidden'}
+  function closeD(){overlay.classList.remove('open');drawer.classList.remove('open');document.body.style.overflow=''}
+  menuBtn.addEventListener('click',openD);closeBtn.addEventListener('click',closeD);overlay.addEventListener('click',closeD);
+  function collapseAll(ex){document.querySelectorAll('.drawer-sub').forEach(s=>s.style.maxHeight='0px');document.querySelectorAll('.drawer-btn').forEach(b=>{if(b!==ex)b.setAttribute('aria-expanded','false')})}
+  document.querySelectorAll('.drawer-btn').forEach(btn=>{btn.addEventListener('click',function(e){e.stopPropagation();const open=this.getAttribute('aria-expanded')==='true',sub=document.getElementById(this.getAttribute('aria-controls'));collapseAll(this);this.setAttribute('aria-expanded',open?'false':'true');sub.style.maxHeight=open?'0px':sub.scrollHeight+'px'})});
+})();
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.sidebar-toc a').forEach(a=>a.classList.remove('active'));const id=entry.target.getAttribute('id'),link=document.querySelector('.sidebar-toc a[href="#'+id+'"]');if(link)link.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.article-body h2[id]').forEach(h=>observer.observe(h));
+</script>
+</body>
+</html>
